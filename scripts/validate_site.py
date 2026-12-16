@@ -136,8 +136,8 @@ for page_name in HTML_PAGES:
         error(f"{page_name}: duplicate IDs: {', '.join(sorted(dups))}")
 
     if page_name in {"certificados.html", "certificates.html", "certificados-es.html"}:
-        if len(parser.certificate_hrefs) != 11:
-            error(f"{page_name}: expected 11 crawlable certificate links, found {len(parser.certificate_hrefs)}")
+        if len(parser.certificate_hrefs) != 12:
+            error(f"{page_name}: expected 12 crawlable certificate links, found {len(parser.certificate_hrefs)}")
         for href in parser.certificate_hrefs:
             if not (ROOT / href.split("#", 1)[0].split("?", 1)[0]).is_file():
                 error(f"{page_name}: certificate link points to a missing file: {href}")
@@ -201,4 +201,4 @@ if ERRORS:
         print(f"- {item}")
     sys.exit(1)
 
-print(f"Site validation passed: {len(HTML_PAGES)} HTML pages, sitemap XML, JSON-LD, local links, 33 certificate links, and 17 sitemap URLs.")
+print(f"Site validation passed: {len(HTML_PAGES)} HTML pages, sitemap XML, JSON-LD, local links, 36 certificate links, and 17 sitemap URLs.")
